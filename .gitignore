@@ -1,0 +1,26 @@
+### Environment & secrets ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+### Logs & temporary files ###
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+### IDE / Editor ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+
+### OS generated files ###
+.DS_Store
+Thumbs.db
+desktop.ini

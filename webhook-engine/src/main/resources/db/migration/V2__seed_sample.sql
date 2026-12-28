@@ -1,0 +1,31 @@
+INSERT INTO events (
+    id,
+    idempotency_key,
+    event_type,
+    occurred_at,
+    target_url,
+    payload_json,
+    status,
+    attempt_count,
+    max_attempts,
+    next_retry_at,
+    locked_until,
+    last_error,
+    created_at,
+    updated_at
+) VALUES (
+    'evt_seed_0001',
+    'seed-key-0001',
+    'resource.updated',
+    '2026-12-28T12:00:00Z',
+    'http://localhost:8080/mock/consumer/ok',
+    '{"resource_id":"res_seed_0001","status":"completed"}',
+    'PENDING',
+    0,
+    3,
+    NULL,
+    NULL,
+    NULL,
+    '2026-12-28T12:00:01Z',
+    '2026-12-28T12:00:01Z'
+);
