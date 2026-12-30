@@ -1,9 +1,9 @@
-package com.example.webhookengine.api;
+package com.example.webhookengine.common;
 
-import com.example.webhookengine.api.ErrorResponse.FieldErrorDetail;
-import com.example.webhookengine.service.EventNotFoundException;
-import com.example.webhookengine.service.IdempotencyConflictException;
-import com.example.webhookengine.service.ValidationException;
+import com.example.webhookengine.common.ErrorResponse.FieldErrorDetail;
+import com.example.webhookengine.event.EventNotFoundException;
+import com.example.webhookengine.event.IdempotencyConflictException;
+import com.example.webhookengine.event.ValidationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

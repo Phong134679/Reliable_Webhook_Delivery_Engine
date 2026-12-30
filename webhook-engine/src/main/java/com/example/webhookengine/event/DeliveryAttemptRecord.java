@@ -1,4 +1,4 @@
-package com.example.webhookengine.repository;
+package com.example.webhookengine.event;
 
 public record DeliveryAttemptRecord(
         long id,

@@ -18,24 +18,50 @@ Dịch vụ trung gian độc lập tiếp nhận, kiểm tra hợp lệ, chốn
 
 ## Cấu trúc mã nguồn
 
+Dự án được tổ chức theo cấu trúc **Feature-Based** bên trong `webhook-engine/`.
+
 ```text
-src/main/java/com/example/webhookengine/
-├── WebhookEngineApplication.java   # Tự tạo thư mục data/ trước khi kết nối SQLite
-├── api/                            # REST controllers, DTO (Java record), exception handler
-├── service/                        # Validation, idempotency, nghiệp vụ sự kiện
-├── repository/                     # Truy vấn SQLite qua JdbcClient
-└── mock/                           # MockConsumerController (chỉ bật với @Profile("dev"))
-
-src/main/resources/
-├── application.yml                 # Cấu hình server, profile dev, SQLite WAL & Flyway
-└── db/migration/
-    ├── V1__init.sql                # Bảng events, delivery_attempts & indexes
-    └── V2__seed_sample.sql         # Dữ liệu mẫu evt_seed_0001 (PENDING)
-
-src/test/java/com/example/webhookengine/
-├── EventApiIntegrationTest.java    # Integration tests đầy đủ cho Step 1
-└── WebhookEngineApplicationTests.java
+webhook-engine/
+├── src/main/java/com/example/webhookengine/
+│   ├── WebhookEngineApplication.java   # Tự tạo thư mục data/ trước khi kết nối SQLite
+│   ├── event/                          # Toàn bộ luồng tiếp nhận, validation, idempotency, lưu trữ & tra cứu sự kiện
+│   │   ├── EventController.java
+│   │   ├── CreateEventRequest.java
+│   │   ├── CreateEventResponse.java
+│   │   ├── EventDetailResponse.java
+│   │   ├── DeliveryAttemptResponse.java
+│   │   ├── EventService.java
+│   │   ├── CreateEventResult.java
+│   │   ├── EventNotFoundException.java
+│   │   ├── IdempotencyConflictException.java
+│   │   ├── ValidationException.java
+│   │   ├── EventRepository.java
+│   │   ├── EventRecord.java
+│   │   └── DeliveryAttemptRecord.java
+│   ├── common/                         # Hạ tầng xử lý lỗi HTTP dùng chung
+│   │   ├── ApiExceptionHandler.java
+│   │   └── ErrorResponse.java
+│   └── mock/                           # MockConsumerController (chỉ bật với @Profile("dev"))
+│       └── MockConsumerController.java
+│
+├── src/main/resources/
+│   ├── application.yml                 # Cấu hình server, profile dev, SQLite WAL & Flyway
+│   └── db/migration/
+│       ├── V1__init.sql                # Bảng events, delivery_attempts & indexes
+│       └── V2__seed_sample.sql         # Dữ liệu mẫu evt_seed_0001 (PENDING)
+│
+└── src/test/java/com/example/webhookengine/
+    ├── EventApiIntegrationTest.java    # Integration tests đầy đủ cho Step 1
+    └── WebhookEngineApplicationTests.java
 ```
+
+### Trách nhiệm của từng feature
+
+- **`event/`**: toàn bộ luồng tiếp nhận `POST /v1/events`, kiểm tra dữ liệu đầu vào, chống trùng lặp theo `Idempotency-Key`, lưu trữ SQLite qua `JdbcClient` và tra cứu `GET /v1/events/{event_id}`.
+- **`common/`**: bộ chuyển đổi ngoại lệ tập trung (`ApiExceptionHandler`) sang HTTP error response (`400`, `404`, `409`) kèm cấu trúc `ErrorResponse`.
+- **`mock/`**: endpoint consumer giả lập (`/mock/consumer/*`), chỉ bật khi `profile = dev`.
+
+> **Lộ trình mở rộng Feature-Based:** Khi triển khai các bước tiếp theo (ví dụ Step 2), các tính năng mới sẽ được tách thành package độc lập như `delivery/`, `replay/`, ... mà không làm rối package `event/`.
 
 ## Yêu cầu môi trường
 
@@ -44,9 +70,12 @@ src/test/java/com/example/webhookengine/
 
 ## Chạy ứng dụng & kiểm thử
 
+> **Lưu ý:** Các lệnh `./gradlew` phải được chạy bên trong thư mục `webhook-engine/`.
+
 ### 1. Chạy kiểm thử tự động
 
 ```bash
+cd webhook-engine
 ./gradlew clean test
 ```
 

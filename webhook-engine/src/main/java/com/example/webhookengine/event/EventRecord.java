@@ -1,4 +1,4 @@
-package com.example.webhookengine.repository;
+package com.example.webhookengine.event;
 
 public record EventRecord(
         String id,

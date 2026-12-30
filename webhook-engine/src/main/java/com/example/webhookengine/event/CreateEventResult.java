@@ -1,6 +1,4 @@
-package com.example.webhookengine.service;
-
-import com.example.webhookengine.api.CreateEventResponse;
+package com.example.webhookengine.event;
 
 public record CreateEventResult(
         CreateEventResponse response,

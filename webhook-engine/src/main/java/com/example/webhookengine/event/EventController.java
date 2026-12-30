@@ -1,7 +1,5 @@
-package com.example.webhookengine.api;
+package com.example.webhookengine.event;
 
-import com.example.webhookengine.service.CreateEventResult;
-import com.example.webhookengine.service.EventService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

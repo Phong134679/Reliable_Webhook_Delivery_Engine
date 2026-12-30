@@ -1,4 +1,4 @@
-package com.example.webhookengine.service;
+package com.example.webhookengine.event;
 
 public class IdempotencyConflictException extends RuntimeException {
 

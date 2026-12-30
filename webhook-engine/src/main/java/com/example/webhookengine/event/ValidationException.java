@@ -1,6 +1,6 @@
-package com.example.webhookengine.service;
+package com.example.webhookengine.event;
 
-import com.example.webhookengine.api.ErrorResponse.FieldErrorDetail;
+import com.example.webhookengine.common.ErrorResponse.FieldErrorDetail;
 
 import java.util.List;
 

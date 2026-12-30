@@ -1,13 +1,6 @@
-package com.example.webhookengine.service;
+package com.example.webhookengine.event;
 
-import com.example.webhookengine.api.CreateEventRequest;
-import com.example.webhookengine.api.CreateEventResponse;
-import com.example.webhookengine.api.DeliveryAttemptResponse;
-import com.example.webhookengine.api.ErrorResponse.FieldErrorDetail;
-import com.example.webhookengine.api.EventDetailResponse;
-import com.example.webhookengine.repository.DeliveryAttemptRecord;
-import com.example.webhookengine.repository.EventRecord;
-import com.example.webhookengine.repository.EventRepository;
+import com.example.webhookengine.common.ErrorResponse.FieldErrorDetail;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

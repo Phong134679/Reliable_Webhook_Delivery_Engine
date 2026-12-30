@@ -1,4 +1,4 @@
-package com.example.webhookengine.api;
+package com.example.webhookengine.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
