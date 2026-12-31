@@ -24,40 +24,27 @@ Dự án được tổ chức theo cấu trúc **Feature-Based** bên trong `web
 webhook-engine/
 ├── src/main/java/com/example/webhookengine/
 │   ├── WebhookEngineApplication.java   # Tự tạo thư mục data/ trước khi kết nối SQLite
-│   ├── event/                          # Toàn bộ luồng tiếp nhận, validation, idempotency, lưu trữ & tra cứu sự kiện
-│   │   ├── EventController.java
-│   │   ├── CreateEventRequest.java
-│   │   ├── CreateEventResponse.java
-│   │   ├── EventDetailResponse.java
-│   │   ├── DeliveryAttemptResponse.java
-│   │   ├── EventService.java
-│   │   ├── CreateEventResult.java
-│   │   ├── EventNotFoundException.java
-│   │   ├── IdempotencyConflictException.java
-│   │   ├── ValidationException.java
-│   │   ├── EventRepository.java
-│   │   ├── EventRecord.java
-│   │   └── DeliveryAttemptRecord.java
-│   ├── common/                         # Hạ tầng xử lý lỗi HTTP dùng chung
-│   │   ├── ApiExceptionHandler.java
-│   │   └── ErrorResponse.java
-│   └── mock/                           # MockConsumerController (chỉ bật với @Profile("dev"))
-│       └── MockConsumerController.java
-│
+│   ├── event/                          # Feature tiếp nhận & tra cứu sự kiện (chia theo tầng bên trong)
+│   │   ├── controller/                 # EventController
+│   │   ├── dto/                        # Request / response objects
+│   │   ├── service/                    # Validation, idempotency, luồng xử lý event
+│   │   ├── repository/                 # Truy vấn SQLite (JdbcClient) & persistence records
+│   │   └── exception/                  # Ngoại lệ nghiệp vụ của event
+│   ├── common/                         # Xử lý lỗi HTTP dùng chung (ApiExceptionHandler, ErrorResponse)
+│   └── mock/                           # MockConsumerController (chỉ bật ở profile dev)
 ├── src/main/resources/
 │   ├── application.yml                 # Cấu hình server, profile dev, SQLite WAL & Flyway
 │   └── db/migration/
 │       ├── V1__init.sql                # Bảng events, delivery_attempts & indexes
 │       └── V2__seed_sample.sql         # Dữ liệu mẫu evt_seed_0001 (PENDING)
-│
 └── src/test/java/com/example/webhookengine/
-    ├── EventApiIntegrationTest.java    # Integration tests đầy đủ cho Step 1
+    ├── EventApiIntegrationTest.java    # Integration tests cho Step 1
     └── WebhookEngineApplicationTests.java
 ```
 
 ### Trách nhiệm của từng feature
 
-- **`event/`**: toàn bộ luồng tiếp nhận `POST /v1/events`, kiểm tra dữ liệu đầu vào, chống trùng lặp theo `Idempotency-Key`, lưu trữ SQLite qua `JdbcClient` và tra cứu `GET /v1/events/{event_id}`.
+- **`event/`**: feature tiếp nhận và tra cứu event. Bên trong feature, `controller/` nhận HTTP request, `service/` xử lý validation/idempotency, `repository/` truy cập SQLite, `dto/` định nghĩa dữ liệu API và `exception/` chứa lỗi nghiệp vụ.
 - **`common/`**: bộ chuyển đổi ngoại lệ tập trung (`ApiExceptionHandler`) sang HTTP error response (`400`, `404`, `409`) kèm cấu trúc `ErrorResponse`.
 - **`mock/`**: endpoint consumer giả lập (`/mock/consumer/*`), chỉ bật khi `profile = dev`.
 
@@ -86,7 +73,7 @@ cd webhook-engine
 ```
 
 - Mặc định chạy tại `http://localhost:8080` với profile `dev`.
-- Database SQLite được tự động tạo tại `./data/webhook-engine.db` và Flyway tự chạy `V1__init.sql`, `V2__seed_sample.sql` (nạp sẵn `evt_seed_0001`).
+- Database SQLite được tự động tạo tại `webhook-engine/data/webhook-engine.db` (tính từ thư mục `webhook-engine/` là `./data/webhook-engine.db`) và Flyway tự chạy `V1__init.sql`, `V2__seed_sample.sql` (nạp sẵn `evt_seed_0001`).
 
 ## API đã triển khai (Step 1)
 
@@ -108,7 +95,7 @@ Ghi nhận một sự kiện mới vào bảng `events` ở trạng thái `PENDI
 
 ### `GET /v1/events/{event_id}`
 
-Trả về trạng thái hiện tại của sự kiện cùng danh sách `attempts` (append-only, sắp xếp theo `attempt_no`). Trả về `404 Not Found` nếu không tìm thấy.
+Trả về trạng thái hiện tại của sự kiện cùng danh sách `attempts` (append-only, sắp xếp theo `attempt_no`). Trả về `404 Not Found` (`error_code: EVENT_NOT_FOUND`) nếu không tìm thấy.
 
 ### Mock Webhook Consumer (`@Profile("dev")`)
 

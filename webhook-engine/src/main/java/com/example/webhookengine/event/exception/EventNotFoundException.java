@@ -1,4 +1,4 @@
-package com.example.webhookengine.event;
+package com.example.webhookengine.event.exception;
 
 public class EventNotFoundException extends RuntimeException {
 

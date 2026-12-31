@@ -1,4 +1,4 @@
-package com.example.webhookengine.event;
+package com.example.webhookengine.event.repository;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;

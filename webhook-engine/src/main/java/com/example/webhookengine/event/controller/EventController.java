@@ -1,4 +1,10 @@
-package com.example.webhookengine.event;
+package com.example.webhookengine.event.controller;
+
+import com.example.webhookengine.event.dto.CreateEventRequest;
+import com.example.webhookengine.event.dto.CreateEventResponse;
+import com.example.webhookengine.event.dto.EventDetailResponse;
+import com.example.webhookengine.event.service.CreateEventResult;
+import com.example.webhookengine.event.service.EventService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

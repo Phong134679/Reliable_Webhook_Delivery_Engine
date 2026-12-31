@@ -1,4 +1,4 @@
-package com.example.webhookengine.event;
+package com.example.webhookengine.event.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

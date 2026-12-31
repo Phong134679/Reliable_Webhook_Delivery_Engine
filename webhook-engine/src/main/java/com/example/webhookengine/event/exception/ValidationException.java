@@ -1,4 +1,4 @@
-package com.example.webhookengine.event;
+package com.example.webhookengine.event.exception;
 
 import com.example.webhookengine.common.ErrorResponse.FieldErrorDetail;
 
